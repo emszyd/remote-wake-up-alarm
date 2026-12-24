@@ -19,6 +19,21 @@
 - Accidentally cloned into a nested folder; moved the inner repo out
   and verified with `git status`
 
-**Next:** Upload the MAC address reader to both boards
 
-## 2026-12-21
+## 2026-12-23
+
+**Goal** : Upload MAC address reader to both boards
+
+**What I did:** 
+- updated the tools_main file to get the MAC Addresses
+- plugged in alarm and remote esp32 boards
+- downloaded universal driver for esp board support
+- uploaded programs to boards
+- retrieved mac addresses
+- updated config.h
+ 
+**Problems & Fixes:**
+- There was a write timeout error during first upload attempt. 
+- I checked Device Manager to see which port it was using and if I had a driver for it.
+- After unplugging and replugging to find the port, I saw the error for the driver.
+- I downloaded the universal driver and retried the upload.
