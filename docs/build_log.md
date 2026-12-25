@@ -37,3 +37,18 @@
 - I checked Device Manager to see which port it was using and if I had a driver for it.
 - After unplugging and replugging to find the port, I saw the error for the driver.
 - I downloaded the universal driver and retried the upload.
+
+## 2026-12-25
+
+**Goal** : Connect RTC and ensure clock is accurate and works through power-loss
+
+**What I did**:
+- set up rtc on the breadboard
+- - Wire color log:
+    - Red = Power
+    - Black = Ground (GND)
+    - Yellow = SCA data
+    - Green = SCL data
+    - White = buzzer -> d25
+- programmed rtc on alarm_main
+- Power-loss test: unplugged for ~1 min, time remained correct on reconnect. The DS3231's backup battery keeps time without USB power."
