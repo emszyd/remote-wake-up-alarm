@@ -2,6 +2,14 @@
 #include <Wire.h>
 #include <RTClib.h>
 
+const int ALARM_HOUR = 10;
+const int ALARM_MIN = 50 ;
+const unsigned long int ALARM_TIMEOUT = 30000; //how long the alarm rings until timeout 
+int lastPrintedSecond = -1;
+
+bool alarmRinging = false; //stores whether alarm is ringing right now
+unsigned long alarmStartMs = 0; //stores milisecond value when alarm started
+int lastAlarmDay = -1; //stores day of the month the alarm last went off. prevents same day re-ringing. -1 = never
 
 RTC_DS3231 rtc;
 const int BUZZER_PIN = 25;
@@ -11,7 +19,7 @@ void setup(){
     Serial.begin(115200); //opens connection btw board and computer at speed of monitor
     Wire.begin();
     if(!rtc.begin()){
-        Serial.printf("Couldn't find RTC");
+        Serial.println("Couldn't find RTC");
         while(true);
     }
 
@@ -22,13 +30,29 @@ void setup(){
     
 }
 
+
 void loop(){
-    digitalWrite(BUZZER_PIN, HIGH); //turns buzzer on at 3.3V
-    delay(500); // wait half a second before off
-    digitalWrite(BUZZER_PIN, LOW); //turns buzzer off
-    delay(1000); // wait 1 second
     DateTime now = rtc.now();
-    Serial.printf("%02d:%02d:%02d\n", now.hour(), now.minute(), now.second());
-    delay(1000);
+    if (!alarmRinging &&  now.hour() == ALARM_HOUR && now.minute() == ALARM_MIN && (now.day() != lastAlarmDay)){
+        
+        alarmRinging = true;
+        alarmStartMs = millis();
+        lastAlarmDay = now.day();
+        Serial.println("Alarm!");
+    }
+
+    if(alarmRinging){
+        digitalWrite(BUZZER_PIN, (millis()/500)%2 ? HIGH : LOW);
+        if (millis() - alarmStartMs > ALARM_TIMEOUT){
+            alarmRinging = false;
+            digitalWrite(BUZZER_PIN, LOW);
+            Serial.println("Alarm Timed Out");
+        }
+    }
+
+    if (now.second() != lastPrintedSecond){
+        Serial.printf("%02d:%02d:%02d\n", now.hour(), now.minute(), now.second());
+        lastPrintedSecond = now.second();
+    }
 
 }

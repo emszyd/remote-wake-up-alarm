@@ -52,3 +52,12 @@
     - White = buzzer -> d25
 - programmed rtc on alarm_main
 - Power-loss test: unplugged for ~1 min, time remained correct on reconnect. The DS3231's backup battery keeps time without USB power."
+
+## 2026-12-28
+
+**goal**: Make the alarm beep at a specific time using the RTC. 
+
+**What I did** :
+- created state variables to track the time since the alarm started for duration and timeout
+- - changed delay() to millis() because delay would block the program for the time specified but since the board has to continously check for the remote signal while beeping, the program cannot stop. millis() reads the boards' timer and decides whether it needs to turn on or off and whether timeout has passed
+- updated loop() to check if the alarm is ringing, what the time is, and update the buzzer based on time as necessary
