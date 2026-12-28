@@ -12,21 +12,21 @@
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug",
-            "executable": "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/build/alarm/firmware.elf",
-            "projectEnvName": "alarm",
+            "executable": "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/build/remote/firmware.elf",
+            "projectEnvName": "remote",
             "toolchainBinDir": "C:/Users/emmas/.platformio/packages/toolchain-xtensa-esp-elf/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "preLaunchTask": {
                 "type": "PlatformIO",
-                "task": "Pre-Debug (alarm)"
+                "task": "Pre-Debug (remote)"
             }
         },
         {
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug (skip Pre-Debug)",
-            "executable": "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/build/alarm/firmware.elf",
-            "projectEnvName": "alarm",
+            "executable": "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/build/remote/firmware.elf",
+            "projectEnvName": "remote",
             "toolchainBinDir": "C:/Users/emmas/.platformio/packages/toolchain-xtensa-esp-elf/bin",
             "internalConsoleOptions": "openOnSessionStart"
         },
@@ -34,8 +34,8 @@
             "type": "platformio-debug",
             "request": "launch",
             "name": "PIO Debug (without uploading)",
-            "executable": "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/build/alarm/firmware.elf",
-            "projectEnvName": "alarm",
+            "executable": "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/build/remote/firmware.elf",
+            "projectEnvName": "remote",
             "toolchainBinDir": "C:/Users/emmas/.platformio/packages/toolchain-xtensa-esp-elf/bin",
             "internalConsoleOptions": "openOnSessionStart",
             "loadMode": "manual"

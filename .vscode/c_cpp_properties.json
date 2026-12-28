@@ -10,10 +10,7 @@
             "includePath": [
                 "C:/Users/emmas/Projects/remote-wake-up-alarm/include",
                 "C:/Users/emmas/Projects/remote-wake-up-alarm/src",
-                "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/libdeps/alarm/RTClib/src",
-                "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/libdeps/alarm/Adafruit BusIO",
-                "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src",
-                "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
+                "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/libdeps/remote/IRremoteESP8266/src",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32-esp32-libs/dio_qspi/include",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32-esp32-libs/include/esp_libc/platform_include",
@@ -432,6 +429,7 @@
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/RainMaker/src",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SD/src",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SD_MMC/src",
+                "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SPIFFS/src",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SimpleBLE/src",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/Ticker/src",
@@ -440,6 +438,7 @@
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/WebServer/src",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
+                "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                 "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/Zigbee/src",
                 ""
             ],
@@ -448,10 +447,7 @@
                 "path": [
                     "C:/Users/emmas/Projects/remote-wake-up-alarm/include",
                     "C:/Users/emmas/Projects/remote-wake-up-alarm/src",
-                    "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/libdeps/alarm/RTClib/src",
-                    "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/libdeps/alarm/Adafruit BusIO",
-                    "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src",
-                    "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
+                    "C:/Users/emmas/Projects/remote-wake-up-alarm/.pio/libdeps/remote/IRremoteESP8266/src",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32-esp32-libs/dio_qspi/include",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32-esp32-libs/include/esp_libc/platform_include",
@@ -870,6 +866,7 @@
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/RainMaker/src",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SD/src",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SD_MMC/src",
+                    "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SPI/src",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SPIFFS/src",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/SimpleBLE/src",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/Ticker/src",
@@ -878,6 +875,7 @@
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/WebServer/src",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
+                    "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                     "C:/Users/emmas/.platformio/packages/framework-arduinoespressif32/libraries/Zigbee/src",
                     ""
                 ]
