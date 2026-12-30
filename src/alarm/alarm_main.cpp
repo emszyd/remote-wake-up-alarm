@@ -5,8 +5,8 @@
 #include <esp_now.h>
 #include "protocol.h"
 
-const int ALARM_HOUR = 10;
-const int ALARM_MIN = 50 ;
+const int ALARM_HOUR = 14;
+const int ALARM_MIN = 19;
 const unsigned long int ALARM_TIMEOUT = 30000; //how long the alarm rings until timeout 
 int lastPrintedSecond = -1;
 
@@ -17,7 +17,9 @@ int lastAlarmDay = -1; //stores day of the month the alarm last went off. preven
 RTC_DS3231 rtc;
 const int BUZZER_PIN = 25;
 
-//called by esp-Now when a message arrives
+volatile bool offRequested = false; //flag handled in loop(). volatile for unexpected changes in variable
+
+//callback: called by esp-Now when a message arrives
 void onDataRecv(const esp_now_recv_info_t *info, const uint8_t *data, int len){
     if (len != sizeof(AlarmMessage)){
         return;
@@ -28,6 +30,7 @@ void onDataRecv(const esp_now_recv_info_t *info, const uint8_t *data, int len){
 
     if (msg.type == MSG_ALARM_OFF) {
         Serial.println("Received OFF message");
+        offRequested = true;
     }
 
 }
@@ -68,6 +71,15 @@ void loop(){
         alarmStartMs = millis();
         lastAlarmDay = now.day();
         Serial.println("Alarm!");
+    }
+
+    if (offRequested){
+        offRequested = false;
+        if(alarmRinging){
+            alarmRinging = false;
+            digitalWrite(BUZZER_PIN, LOW);
+            Serial.println("Alarm stopped by remote");
+        }
     }
 
     if(alarmRinging){
