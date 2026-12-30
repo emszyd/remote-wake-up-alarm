@@ -61,3 +61,18 @@
 - created state variables to track the time since the alarm started for duration and timeout
 - - changed delay() to millis() because delay would block the program for the time specified but since the board has to continously check for the remote signal while beeping, the program cannot stop. millis() reads the boards' timer and decides whether it needs to turn on or off and whether timeout has passed
 - updated loop() to check if the alarm is ringing, what the time is, and update the buzzer based on time as necessary
+
+## 2026-12-30
+
+**goal**: have the alarm unit receive messages from the remote unit using ESP_NOW
+
+- added wifi functions via esp_now to both the alarm unit and remote units
+- peer setup in the remote unit file to send messages from the remote
+- included error checks
+
+
+**troubleshooting & fixes**:
+- switched lib_ldf_mode from deep+ to deep so that it doesn't skip the Network library which PlatformIO can't evaluate at the conditional checking stage
+
+- initial tests failed because the callback was written but never registered with esp_now_register_recv_cb so messages arrived but were silently ignored
+-- narrowed the problem down by checking MAC address first, ruling it out and leaving the receiving code as the problem
