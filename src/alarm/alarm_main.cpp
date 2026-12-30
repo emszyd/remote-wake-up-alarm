@@ -5,8 +5,8 @@
 #include <esp_now.h>
 #include "protocol.h"
 
-const int ALARM_HOUR = 14;
-const int ALARM_MIN = 19;
+const int ALARM_HOUR = 15;
+const int ALARM_MIN = 34;
 const unsigned long int ALARM_TIMEOUT = 30000; //how long the alarm rings until timeout 
 int lastPrintedSecond = -1;
 
