@@ -1,6 +1,9 @@
 #include <Arduino.h>
 #include <Wire.h>
 #include <RTClib.h>
+#include <WiFi.h>
+#include <esp_now.h>
+#include "protocol.h"
 
 const int ALARM_HOUR = 10;
 const int ALARM_MIN = 50 ;
@@ -13,6 +16,21 @@ int lastAlarmDay = -1; //stores day of the month the alarm last went off. preven
 
 RTC_DS3231 rtc;
 const int BUZZER_PIN = 25;
+
+//called by esp-Now when a message arrives
+void onDataRecv(const esp_now_recv_info_t *info, const uint8_t *data, int len){
+    if (len != sizeof(AlarmMessage)){
+        return;
+    }
+
+    AlarmMessage msg;
+    memcpy(&msg, data, sizeof(msg));
+
+    if (msg.type == MSG_ALARM_OFF) {
+        Serial.println("Received OFF message");
+    }
+
+}
 
 void setup(){
     pinMode(BUZZER_PIN, OUTPUT); 
@@ -27,6 +45,17 @@ void setup(){
         rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
     }
 
+    WiFi.mode(WIFI_STA);
+    delay(500);   // give the wireless chip time to start before reading the MAC
+    Serial.print("This board's MAC: ");
+    Serial.println(WiFi.macAddress());
+
+    if (esp_now_init() != ESP_OK){
+        Serial.println("Error: ESP_now initialization failed");
+        while (true);
+        
+    }
+    esp_now_register_recv_cb(onDataRecv);  // tells ESP-NOW to call onDataRecv when a message arrives
     
 }
 
